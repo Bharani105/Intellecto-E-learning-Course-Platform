@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Course - CodeVeda</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2364ffda'/%3E%3Cpath d='M8 12l4 4-4 4M16 20h8' stroke='%23ffffff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Quicksand", sans-serif;
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        background-color: #2d2d2d;
+        color: #ffffff;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+      .logo {
+        font-size: 20px;
+        font-weight: 700;
+        text-decoration: none;
+        color: #64ffda;
+        letter-spacing: 1px;
+      }
+      .logo:hover {
+        color: #4fd3b8;
+      }
+      nav a {
+        background-color: #3d3d3d;
+        color: #ffffff;
+        text-decoration: none;
+        margin-left: 12px;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 13px;
+        border: 2px solid #555555;
+        transition: all 0.3s ease;
+      }
+      nav a:hover {
+        background-color: #64ffda;
+        color: #1a1a1a;
+        border-color: #64ffda;
+      }
+      .hero {
+        background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+        color: #ffffff;
+        padding: 15px 20px;
+        text-align: center;
+        border-radius: 15px;
+        margin: 10px 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        border: 1px solid #444444;
+      }
+      .hero h1 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: #64ffda;
+      }
+      .hero p {
+        font-size: 12px;
+        font-weight: 400;
+        max-width: 400px;
+        margin: 0 auto;
+        line-height: 1.3;
+        color: #b0b0b0;
+      }
+      .main-content {
+        flex: 1;
+        padding: 10px 20px;
+        overflow-y: auto;
+      }
+      .form-container {
+        background: linear-gradient(135deg, #2d2d2d 0%, #3a3a3a 100%);
+        border: 1px solid #444444;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        padding: 20px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .form-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #64ffda;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .form-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+      }
+      .form-group {
+        flex: 1;
+        margin-bottom: 15px;
+      }
+      .form-group.full-width {
+        flex: 1 1 100%;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        color: #e0e0e0;
+        font-weight: 500;
+        font-size: 13px;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 2px solid #555555;
+        border-radius: 12px;
+        font-size: 13px;
+        background-color: #3d3d3d;
+        color: #ffffff;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 500;
+        transition: border-color 0.3s ease;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #64ffda;
+        background-color: #444444;
+      }
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: #888888;
+        font-weight: 400;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 60px;
+      }
+      .radio-group {
+        display: flex;
+        gap: 10px;
+        margin: 8px 0;
+      }
+      .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        padding: 8px 12px;
+        border: 2px solid #555555;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        background-color: #3d3d3d;
+        flex: 1;
+        justify-content: center;
+      }
+      .radio-option:hover {
+        border-color: #64ffda;
+        background-color: #444444;
+      }
+      .radio-option input[type="radio"] {
+        margin: 0;
+        accent-color: #64ffda;
+      }
+      .radio-option input[type="radio"]:checked + .radio-content {
+        color: #64ffda;
+      }
+      .radio-option:has(input[type="radio"]:checked) {
+        border-color: #64ffda;
+        background-color: #444444;
+      }
+      .radio-content {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 500;
+        font-size: 13px;
+        color: #e0e0e0;
+      }
+      .quiz-section {
+        background-color: #3d3d3d;
+        border-radius: 12px;
+        border: 1px solid #555555;
+        padding: 15px;
+        margin-bottom: 15px;
+      }
+      .quiz-section label {
+        font-size: 13px;
+        margin-bottom: 5px;
+        color: #e0e0e0;
+        font-weight: 500;
+        display: block;
+      }
+      .quiz-help {
+        font-size: 11px;
+        color: #b0b0b0;
+        margin-bottom: 8px;
+        padding: 8px;
+        background: rgba(100, 255, 218, 0.1);
+        border-radius: 8px;
+        border-left: 3px solid #64ffda;
+        line-height: 1.3;
+      }
+      .button-row {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .submit-btn {
+        flex: 2;
+        padding: 10px;
+        border: none;
+        border-radius: 12px;
+        background-color: #64ffda;
+        color: #1a1a1a;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: "Quicksand", sans-serif;
+      }
+      .submit-btn:hover {
+        background-color: #4fd3b8;
+        transform: translateY(-1px);
+      }
+      .submit-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .back-btn {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 12px;
+        background-color: #6c757d;
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Quicksand", sans-serif;
+      }
+      .back-btn:hover {
+        background-color: #5a6268;
+        transform: translateY(-1px);
+        text-decoration: none;
+        color: white;
+      }
+      .error {
+        color: #f56565;
+        font-size: 11px;
+        margin-top: 3px;
+        display: block;
+        font-weight: 500;
+      }
+      footer {
+        background-color: #2d2d2d;
+        color: #ffffff;
+        text-align: center;
+        padding: 10px;
+        border-radius: 15px 15px 0 0;
+        font-weight: 500;
+        border-top: 1px solid #444444;
+        font-size: 12px;
+        margin-top: auto;
+      }
+      .alert {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: white;
+        min-width: 250px;
+        z-index: 1000;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 500;
+        font-size: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      }
+      .alert-success {
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        border: 2px solid #4caf50;
+      }
+      .alert-error {
+        background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+        border: 2px solid #f44336;
+      }
+      .alert-close {
+        float: right;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        margin-left: 10px;
+        padding: 3px 6px;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+      .alert-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Toast Container -->
+    <div th:if="${session.pass}" class="alert alert-success" id="successAlert">
+      <span th:text="${session.pass}">Success message</span>
+      <button class="alert-close" onclick="closeAlert('successAlert')">
+        &times;
+      </button>
+    </div>
+    <div th:if="${session.fail}" class="alert alert-error" id="errorAlert">
+      <span th:text="${session.fail}">Error message</span>
+      <button class="alert-close" onclick="closeAlert('errorAlert')">
+        &times;
+      </button>
+    </div>
+    <th:block th:text="${@generalService.removeMessage()}"></th:block>
+    <!-- Header -->
+    <header>
+      <a href="/tutor/home" class="logo">CodeVeda</a>
+      <nav>
+        <a href="/logout">Logout</a>
+      </nav>
+    </header>
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1>Add New Course</h1>
+      <p>Create engaging courses to share your knowledge and expertise</p>
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="form-container">
+        <h2>Course Details</h2>
+        <form action="/tutor/add-course" method="post" th:object="${courseDto}">
+          <!-- First Row: Title and Type -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="title">Course Title</label>
+              <input
+                type="text"
+                th:field="*{title}"
+                id="title"
+                placeholder="Enter course title"
+                required
+              />
+              <span class="error" th:errors="*{title}"></span>
+            </div>
+            <div class="form-group">
+              <label>Course Type</label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input
+                    type="radio"
+                    th:field="*{paid}"
+                    value="FALSE"
+                    required
+                  />
+                  <div class="radio-content">
+                    <span>Free</span>
+                  </div>
+                </label>
+                <label class="radio-option">
+                  <input
+                    type="radio"
+                    th:field="*{paid}"
+                    value="TRUE"
+                    required
+                  />
+                  <div class="radio-content">
+                    <span>₹199 Paid</span>
+                  </div>
+                </label>
+              </div>
+              <span class="error" th:errors="*{paid}"></span>
+            </div>
+          </div>
+          <!-- Second Row: Description -->
+          <div class="form-row">
+            <div class="form-group full-width">
+              <label for="description">Course Description</label>
+              <textarea
+                th:field="*{description}"
+                id="description"
+                placeholder="Describe what students will learn in this course..."
+                required
+                rows="3"
+              ></textarea>
+              <span class="error" th:errors="*{description}"></span>
+            </div>
+          </div>
+          <!-- Third Row: Quiz Section -->
+          <div class="form-row">
+            <div class="form-group full-width">
+              <div class="quiz-section">
+                <label for="quiz">Course Quiz</label>
+                <div class="quiz-help">
+                  Add quiz questions to test students' understanding. Format
+                  each question on a new line separated by ?.
+                </div>
+                <textarea
+                  th:field="*{questions}"
+                  id="quiz"
+                  rows="3"
+                  placeholder="Enter quiz questions here..."
+                ></textarea>
+                <span class="error" th:errors="*{questions}"></span>
+              </div>
+            </div>
+          </div>
+          <!-- Button Row -->
+          <div class="button-row">
+            <button type="submit" class="submit-btn">Create Course</button>
+            <a href="/tutor/courses" class="back-btn"> ← Back to Courses </a>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer>&copy; 2025 CodeVeda. All rights reserved.</footer>
+    <script>
+      function closeAlert(alertId) {
+        document.getElementById(alertId).style.display = "none";
+      }
+      setTimeout(function () {
+        var successAlert = document.getElementById("successAlert");
+        var errorAlert = document.getElementById("errorAlert");
+        if (successAlert) {
+          successAlert.style.display = "none";
+        }
+        if (errorAlert) {
+          errorAlert.style.display = "none";
+        }
+      }, 5000);
+    </script>
+  </body>
+</html>

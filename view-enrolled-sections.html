@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Sections - Intellecto</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2364ffda'/%3E%3Cpath d='M8 12l4 4-4 4M16 20h8' stroke='%23ffffff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Quicksand", sans-serif;
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        background-color: #2d2d2d;
+        color: #ffffff;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+      .logo {
+        font-size: 20px;
+        font-weight: 700;
+        text-decoration: none;
+        color: #64ffda;
+        letter-spacing: 1px;
+      }
+      .logo:hover {
+        color: #4fd3b8;
+      }
+      nav a {
+        background-color: #3d3d3d;
+        color: #ffffff;
+        text-decoration: none;
+        margin-left: 12px;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 13px;
+        border: 2px solid #555555;
+        transition: all 0.3s ease;
+      }
+      nav a:hover {
+        background-color: #64ffda;
+        color: #1a1a1a;
+        border-color: #64ffda;
+      }
+      .hero {
+        background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+        color: #ffffff;
+        padding: 15px 20px;
+        text-align: center;
+        border-radius: 15px;
+        margin: 10px 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        border: 1px solid #444444;
+      }
+      .hero h1 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: #64ffda;
+      }
+      .hero p {
+        font-size: 12px;
+        font-weight: 400;
+        max-width: 400px;
+        margin: 0 auto;
+        line-height: 1.3;
+        color: #b0b0b0;
+      }
+      .main-content {
+        flex: 1;
+        padding: 15px 20px;
+        overflow-y: auto;
+      }
+      .sections-container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .sections-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .section-card {
+        background: linear-gradient(135deg, #2d2d2d 0%, #3a3a3a 100%);
+        border: 1px solid #444444;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        padding: 18px;
+        width: 320px;
+        transition: all 0.3s ease;
+      }
+      .section-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        border-color: #64ffda;
+      }
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #555555;
+      }
+      .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #64ffda;
+        margin-bottom: 8px;
+        line-height: 1.3;
+        flex: 1;
+        margin-right: 10px;
+      }
+      .section-status {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      .completion-badge {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      .badge-completed {
+        background-color: #4caf50;
+        color: white;
+      }
+      .badge-pending {
+        background-color: #ff9800;
+        color: white;
+      }
+      .section-description {
+        color: #b0b0b0;
+        font-size: 12px;
+        line-height: 1.4;
+        font-weight: 400;
+        margin-bottom: 15px;
+      }
+      .section-resources {
+        background-color: #3d3d3d;
+        border: 1px solid #555555;
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 15px;
+      }
+      .resources-header {
+        color: #e0e0e0;
+        font-weight: 500;
+        font-size: 11px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .resource-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .resource-item {
+        background: #555555;
+        color: #e0e0e0;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 10px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .resource-item.video {
+        background: #f44336;
+      }
+      .resource-item.notes {
+        background: #2196f3;
+      }
+      .resource-item.quiz {
+        background: #ff9800;
+      }
+      .section-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-family: "Quicksand", sans-serif;
+        flex: 1;
+        min-width: 90px;
+      }
+      .btn-video {
+        background-color: #f44336;
+        color: white;
+      }
+      .btn-video:hover {
+        background-color: #d32f2f;
+        transform: translateY(-1px);
+        text-decoration: none;
+        color: white;
+      }
+      .btn-notes {
+        background-color: #2196f3;
+        color: white;
+      }
+      .btn-notes:hover {
+        background-color: #1976d2;
+        transform: translateY(-1px);
+        text-decoration: none;
+        color: white;
+      }
+      .btn-quiz {
+        background-color: #ff9800;
+        color: white;
+      }
+      .btn-quiz:hover {
+        background-color: #f57c00;
+        transform: translateY(-1px);
+        text-decoration: none;
+        color: white;
+      }
+      .btn-completed {
+        background-color: #4caf50;
+        color: white;
+      }
+      .btn-completed:hover {
+        background-color: #45a049;
+        transform: translateY(-1px);
+        text-decoration: none;
+        color: white;
+      }
+      .btn:disabled {
+        background-color: #555555;
+        color: #888888;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .btn:disabled:hover {
+        background-color: #555555;
+        color: #888888;
+        transform: none;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: #b0b0b0;
+      }
+      .empty-state i {
+        font-size: 40px;
+        margin-bottom: 15px;
+        opacity: 0.5;
+        color: #888888;
+      }
+      .empty-state h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+        color: #64ffda;
+        font-weight: 600;
+      }
+      .empty-state p {
+        font-size: 13px;
+        line-height: 1.4;
+        font-weight: 400;
+        margin-bottom: 20px;
+      }
+      .empty-action {
+        background-color: #64ffda;
+        color: #1a1a1a;
+        padding: 10px 20px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+      }
+      .empty-action:hover {
+        background-color: #4fd3b8;
+        transform: translateY(-1px);
+        text-decoration: none;
+        color: #1a1a1a;
+      }
+      .back-section {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #444444;
+      }
+      .back-btn {
+        background-color: #6c757d;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "Quicksand", sans-serif;
+      }
+      .back-btn:hover {
+        background-color: #5a6268;
+        transform: translateY(-1px);
+        text-decoration: none;
+        color: white;
+      }
+      footer {
+        background-color: #2d2d2d;
+        color: #ffffff;
+        text-align: center;
+        padding: 10px;
+        border-radius: 15px 15px 0 0;
+        font-weight: 500;
+        border-top: 1px solid #444444;
+        font-size: 12px;
+        margin-top: auto;
+      }
+      .alert {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: white;
+        min-width: 250px;
+        z-index: 1000;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 500;
+        font-size: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      }
+      .alert-success {
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        border: 2px solid #4caf50;
+      }
+      .alert-error {
+        background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+        border: 2px solid #f44336;
+      }
+      .alert-close {
+        float: right;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        margin-left: 10px;
+        padding: 3px 6px;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+      .alert-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+      }
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .sections-grid {
+          flex-direction: column;
+          align-items: center;
+        }
+        .section-card {
+          width: 100%;
+          max-width: 400px;
+        }
+        .section-actions {
+          flex-direction: column;
+        }
+        .btn {
+          flex: none;
+          width: 100%;
+        }
+      }
+      /* Font Awesome Icons */
+      .fas {
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+      }
+      .fa-graduation-cap:before {
+        content: "\f19d";
+      }
+      .fa-check-circle:before {
+        content: "\f058";
+      }
+      .fa-clock:before {
+        content: "\f017";
+      }
+      .fa-play:before {
+        content: "\f04b";
+      }
+      .fa-file-alt:before {
+        content: "\f15c";
+      }
+      .fa-question-circle:before {
+        content: "\f059";
+      }
+      .fa-tasks:before {
+        content: "\f0ae";
+      }
+      .fa-arrow-left:before {
+        content: "\f060";
+      }
+      .fa-book-open:before {
+        content: "\f518";
+      }
+      .fa-check:before {
+        content: "\f00c";
+      }
+      .fa-exclamation:before {
+        content: "\f12a";
+      }
+      .fa-folder-open:before {
+        content: "\f07c";
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Toast Container -->
+    <div th:if="${session.pass}" class="alert alert-success" id="successAlert">
+      <span th:text="${session.pass}">Success message</span>
+      <button class="alert-close" onclick="closeAlert('successAlert')">
+        &times;
+      </button>
+    </div>
+    <div th:if="${session.fail}" class="alert alert-error" id="errorAlert">
+      <span th:text="${session.fail}">Error message</span>
+      <button class="alert-close" onclick="closeAlert('errorAlert')">
+        &times;
+      </button>
+    </div>
+    <th:block th:text="${@generalService.removeMessage()}"></th:block>
+    <!-- Header -->
+    <header>
+      <a href="/learner/home" class="logo">Intellecto</a>
+      <nav>
+        <a href="/learner/home">Dashboard</a>
+        <a href="/learner/enrolled-courses">My Courses</a>
+        <a href="/logout">Logout</a>
+      </nav>
+    </header>
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1
+        th:text="'Course Sections - ' + ${@enrolledCourseRepository.findByEnrolledSections(enrolledSections.get(0)).course.title}"
+      >
+        Course Sections - Course Name
+      </h1>
+      <p>Access your course materials, videos, notes, and quizzes</p>
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="sections-container">
+        <!-- Sections Grid -->
+        <div
+          class="sections-grid"
+          th:if="${enrolledSections != null and !enrolledSections.empty}"
+        >
+          <div class="section-card" th:each="section : ${enrolledSections}">
+            <!-- Section Header -->
+            <div class="section-header">
+              <h3 class="section-title" th:text="${section.section.title}">
+                Section Title
+              </h3>
+              <span
+                class="section-status"
+                th:classappend="${section.sectionQuizCompleted} ? 'badge-completed' : 'badge-pending'"
+                th:text="${section.sectionQuizCompleted ? 'Completed' : 'Pending'}"
+              >
+                Pending
+              </span>
+            </div>
+           
+            <!-- Section Resources -->
+            <div class="section-resources">
+              <div class="resources-header">
+                <i class="fas fa-folder-open"></i>
+                <span>Available Resources</span>
+              </div>
+              <div class="resource-items">
+                <div
+                  class="resource-item video"
+                  th:if="${section.section.videoUrl != null and !section.section.videoUrl.isEmpty()}"
+                >
+                  <i class="fas fa-play"></i>
+                  <span>Video</span>
+                </div>
+                <div
+                  class="resource-item notes"
+                  th:if="${section.section.notesUrl != null and !section.section.notesUrl.isEmpty()}"
+                >
+                  <i class="fas fa-file-alt"></i>
+                  <span>Notes</span>
+                </div>
+                <div
+                  class="resource-item quiz"
+                  th:if="${section.section.quizQuestions!=null and !section.section.quizQuestions.empty}"
+                >
+                  <i class="fas fa-question-circle"></i>
+                  <span>Quiz</span>
+                </div>
+              </div>
+            </div>
+            <!-- Section Actions -->
+            <div class="section-actions">
+              <a
+                th:if="${section.section.videoUrl != null and !section.section.videoUrl.isEmpty()}"
+                th:href="'/learner/view-video/'+${section.id}"
+                class="btn btn-video"
+              >
+                <i class="fas fa-play"></i>
+                <span>Watch Video</span>
+              </a>
+              <button
+                th:unless="${section.section.videoUrl != null and !section.section.videoUrl.isEmpty()}"
+                class="btn btn-video"
+                disabled
+              >
+                <i class="fas fa-play"></i>
+                <span>No Video</span>
+              </button>
+              <a
+                th:if="${section.section.notesUrl != null and !section.section.notesUrl.isEmpty()}"
+                th:href="${section.section.notesUrl}"
+                target="_blank"
+                class="btn btn-notes"
+              >
+                <i class="fas fa-file-alt"></i>
+                <span>Read Notes</span>
+              </a>
+              <button
+                th:unless="${section.section.notesUrl != null and !section.section.notesUrl.isEmpty()}"
+                class="btn btn-notes"
+                disabled
+              >
+                <i class="fas fa-file-alt"></i>
+                <span>No Notes</span>
+              </button>
+              <a
+                th:if="${section.section.quizQuestions!=null and !section.section.quizQuestions.empty}"
+                th:href="@{'/learner/section/quiz/' + ${section.id}}"
+                class="btn btn-quiz"
+              >
+                <i class="fas fa-question-circle"></i>
+                <span>Take Quiz</span>
+              </a>
+              <button
+                th:unless="${section.section.quizQuestions!=null and !section.section.quizQuestions.empty}"
+                class="btn btn-quiz"
+                disabled
+              >
+                <i class="fas fa-question-circle"></i>
+                <span>No Quiz</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Empty State -->
+        <div
+          class="empty-state"
+          th:if="${enrolledSections == null or enrolledSections.empty}"
+        >
+          <i class="fas fa-book-open"></i>
+          <h3>No Sections Available</h3>
+          <p>
+            This course doesn't have any sections yet. Please check back later
+            or contact your instructor.
+          </p>
+          <a href="/learner/enrolled-courses" class="empty-action">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back to My Courses</span>
+          </a>
+        </div>
+        <!-- Back Section -->
+        <div class="back-section">
+          <a href="/learner/enrolled-courses" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back to My Courses</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer>&copy; 2025 Intellecto. All rights reserved.</footer>
+    <script>
+      function closeAlert(alertId) {
+        document.getElementById(alertId).style.display = "none";
+      }
+      setTimeout(function () {
+        var successAlert = document.getElementById("successAlert");
+        var errorAlert = document.getElementById("errorAlert");
+        if (successAlert) {
+          successAlert.style.display = "none";
+        }
+        if (errorAlert) {
+          errorAlert.style.display = "none";
+        }
+      }, 5000);
+    </script>
+  </body>
+</html>

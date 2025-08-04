@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Intellecto - Email Verification</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2364ffda'/%3E%3Cpath d='M8 12l4 4-4 4M16 20h8' stroke='%23ffffff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --primary: #2c3e50;
+        --secondary: #34495e;
+        --accent: #64ffda;
+        --text-light: #ecf0f1;
+        --text-dark: #2c3e50;
+        --bg-light: #f8f9fa;
+        --success: #27ae60;
+        --error: #e74c3c;
+        --border: #ddd;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background-color: var(--bg-light);
+        padding: 20px;
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+      .container {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border);
+        width: 90%;
+        max-width: 600px;
+        margin: 20px auto;
+        text-align: center;
+      }
+      .logo {
+        margin-bottom: 2rem;
+      }
+      .logo-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--accent);
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+      .logo-icon svg {
+        width: 32px;
+        height: 32px;
+      }
+      h2 {
+        color: var(--primary);
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+      }
+      h3 {
+        color: var(--text-dark);
+        font-size: 1.4rem;
+        margin-bottom: 2rem;
+        font-weight: 500;
+      }
+      h4 {
+        color: var(--text-dark);
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        font-weight: 500;
+      }
+      .highlight {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .otp-container {
+        margin: 2rem 0;
+        padding: 1.5rem;
+        background: var(--bg-light);
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+      }
+      .otp {
+        font-size: 2.5rem;
+        color: var(--primary);
+        font-weight: 700;
+        letter-spacing: 4px;
+        padding: 1rem;
+        background: white;
+        border-radius: 0.5rem;
+        display: inline-block;
+        margin: 1rem 0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        border: 2px solid var(--accent);
+      }
+      .role-info {
+        background: var(--accent);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: inline-block;
+        margin: 0.5rem 0;
+      }
+      .footer {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.9rem;
+        color: #666;
+      }
+      .footer p {
+        margin-bottom: 0.5rem;
+      }
+      .warning {
+        color: var(--error);
+        font-size: 0.85rem;
+        margin-top: 1rem;
+        font-weight: 500;
+      }
+      .social-links {
+        margin-top: 1.5rem;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+      .social-link {
+        color: var(--text-dark);
+        text-decoration: none;
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+        border-radius: 0.25rem;
+        transition: all 0.3s ease;
+        border: 1px solid var(--border);
+      }
+      .social-link:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+        background-color: rgba(100, 255, 218, 0.1);
+      }
+      .validity-info {
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        color: #856404;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin: 1rem 0;
+        font-size: 0.9rem;
+      }
+      .brand-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .brand-name {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: var(--primary);
+      }
+      /* Responsive Design */
+      @media (max-width: 600px) {
+        .container {
+          padding: 1.5rem;
+          margin: 10px;
+          width: 95%;
+        }
+        h2 {
+          font-size: 1.6rem;
+        }
+        h3 {
+          font-size: 1.2rem;
+        }
+        .otp {
+          font-size: 2rem;
+          letter-spacing: 2px;
+        }
+        .social-links {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+        .brand-header {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+        .brand-name {
+          font-size: 1.5rem;
+        }
+      }
+      @media (max-width: 400px) {
+        .container {
+          padding: 1rem;
+        }
+        .otp {
+          font-size: 1.8rem;
+          padding: 0.8rem;
+        }
+        h2 {
+          font-size: 1.4rem;
+        }
+      }
+      /* Print styles */
+      @media print {
+        body {
+          background: white;
+        }
+        .container {
+          box-shadow: none;
+          border: 2px solid #000;
+        }
+        .social-links {
+          display: none;
+        }
+      }
+      /* High contrast mode support */
+      @media (prefers-contrast: high) {
+        .container,
+        .otp,
+        .social-link {
+          border: 2px solid currentColor;
+        }
+      }
+      /* Reduced motion support */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="brand-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M8 12l4 4-4 4M16 20h8"
+                stroke="#ffffff"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="brand-name">Intellecto</div>
+      </div>
+      <h2>Email Verification</h2>
+      <h3>Hello <span class="highlight" th:text="${name}">User</span>!</h3>
+      <div class="otp-container">
+        <h4>Registration Details</h4>
+        <p>
+          You are registering as a
+          <span class="role-info" th:text="${role}">Role</span>
+        </p>
+        <p style="margin: 1rem 0">
+          Please use the following OTP to verify your account:
+        </p>
+        <div class="otp" th:text="${otp}">123456</div>
+      </div>
+      <div class="validity-info">
+        <strong>⏰ Important:</strong> This OTP is valid for 10 minutes only.
+      </div>
+      <div class="footer">
+        <p><strong>Welcome to CodeVeda Learning Platform!</strong></p>
+        <p>We're excited to have you join our learning community.</p>
+        <p class="warning">
+          <strong>🔒 Security Notice:</strong> For your security, please do not
+          share this OTP with anyone.
+        </p>
+        <p style="margin-top: 2rem; font-size: 0.8rem; color: #999">
+          © 2025 CodeVeda. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
